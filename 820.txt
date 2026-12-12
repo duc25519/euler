@@ -1,0 +1,4 @@
+from typing import Generator
+def rep_digit_generator(b: int) -> Generator[int]:
+    a = 1
+    yield a // b

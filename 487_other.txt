@@ -1,0 +1,39 @@
+def special_interpolate(y: list[int], p: int, mod: int) -> int:
+    # interpolate polynomials with assumed data points f(x1) = y1, etc
+    k = len(y)
+    
+    y = [0] + y + [0] # length normalization
+    prefix = [1 for _ in range(k + 2)]
+    suffix = [1 for _ in range(k + 2)]
+    for i in range(1, k + 1):
+        a = (p - i) % mod
+        prefix[i] = prefix[i - 1] * a % mod
+        
+    for i in range(k + 1, 0, -1):
+        a = (p - i) % mod
+        suffix[i] = suffix[i + 1] * a % mod
+        
+    fac = [1 for _ in range(k + 2)]
+    ifac = [1 for _ in range(k + 2)]
+    
+    for i in range(2, k + 2):
+        fac[i] = fac[i - 1] * i % mod
+        
+    ifac[-1] = pow(fac[-1], -1, mod)
+    
+    for i in range(len(ifac) - 2, -1, -1):
+        ifac[i] = ifac[i] * (i + 1) % mod
+        
+    r = 0
+    for i in range(1, k + 1):
+        num = prefix[i - 1] * suffix[i + 1] % mod
+        den = pow(-1, k - i, mod) * fac[k - i] % mod * fac[i - 1] % mod
+        z = num * pow(den, -1, mod) % mod
+        r = (r + z) % mod
+        
+    return r
+
+special_interpolate([1, 4, 9, 16], 5, 10 ** 9 + 7)
+        
+
+
